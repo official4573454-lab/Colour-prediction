@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Prediction</title>
+</head>
+<body style="text-align:center;background:#111;color:white;font-family:sans-serif;">
+
+<h1>🎨 Color Prediction Game</h1>
+
+<div id="box" style="width:150px;height:150px;margin:20px auto;border-radius:10px;"></div>
+
+<button onclick="guess('red')">Red</button>
+<button onclick="guess('green')">Green</button>
+<button onclick="guess('blue')">Blue</button>
+
+<p id="result"></p>
+
+<script>
+let colors = ['red','green','blue'];
+let current = '';
+
+function randomColor(){
+  return colors[Math.floor(Math.random()*3)];
+}
+
+function show(){
+  current = randomColor();
+  document.getElementById('box').style.background = current;
+}
+
+function guess(user){
+  if(user === current){
+    document.getElementById('result').innerText = "✅ Correct!";
+  } else {
+    document.getElementById('result').innerText = "❌ Wrong! It was " + current;
+  }
+  setTimeout(show,1000);
+}
+
+show();
+</script>
+
+</body>
+</html>
